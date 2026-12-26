@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כיוון א · האולם הגדול בלילה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#0E1430; --sky2:#1B2250; --star:#E9DFC4; --gold:#E2B24A; --ember:#C8792B; --stone:#4A4F63;
+  --g:#9C1C1C; --s:#1F5A3A; --r:#24407A; --h:#D9A92A;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#05070F;color:var(--star);font-family:"Frank Ruhl Libre",serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px 60px}
+.cap{font-family:"Frank Ruhl Libre";font-weight:300;font-size:15px;color:#9A97A8;text-align:center;max-width:60ch;line-height:1.6}
+.cap b{color:var(--star);font-weight:500;font-size:22px;display:block;margin-bottom:6px}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.phone{width:360px;height:740px;border-radius:44px;overflow:hidden;position:relative;
+  background:radial-gradient(120% 70% at 50% 0%,var(--sky2),var(--sky) 60%,#080B1E);
+  box-shadow:0 0 0 10px #15172A,0 40px 80px rgba(0,0,0,.6);isolation:isolate}
+/* the enchanted ceiling */
+.ceil{position:absolute;inset:0;z-index:-1;
+  background-image:
+   radial-gradient(1.2px 1.2px at 12% 8%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 33% 15%,#fff 50%,transparent 51%),
+   radial-gradient(1.6px 1.6px at 71% 6%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 86% 21%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 52% 28%,#fff 50%,transparent 51%),
+   radial-gradient(1.3px 1.3px at 22% 34%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 64% 40%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 8% 48%,#fff 50%,transparent 51%),
+   radial-gradient(1.4px 1.4px at 92% 44%,#fff 50%,transparent 51%);
+  animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.55}}
+/* floating candles */
+.candle{position:absolute;width:7px;height:34px;border-radius:2px;background:linear-gradient(#F4EBD2,#CDBF9C);
+  animation:float 5s ease-in-out infinite}
+.candle::before{content:"";position:absolute;left:50%;top:-14px;width:9px;height:14px;transform:translateX(-50%);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF6D0,#F2B33D 55%,transparent 70%);
+  filter:blur(.3px);animation:flick .18s infinite alternate}
+.candle::after{content:"";position:absolute;left:50%;top:-30px;width:70px;height:70px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(242,179,61,.28),transparent 65%);pointer-events:none}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes flick{to{transform:translateX(-50%) scaleY(1.12) skewX(3deg)}}
+.c1{top:110px;right:40px}.c2{top:160px;left:56px;animation-delay:-1.4s;height:28px}
+.c3{top:80px;left:150px;animation-delay:-2.6s;height:22px;opacity:.7}.c4{top:200px;right:120px;animation-delay:-3.3s;height:18px;opacity:.5}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 28px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#A9A6B8}
+.lang{border:1px solid rgba(233,223,196,.25);border-radius:99px;padding:4px 12px;font-family:"IM Fell English";font-size:13px}
+.hat{width:190px;height:190px;margin:120px auto 8px;display:block;color:var(--gold);
+  filter:drop-shadow(0 0 24px rgba(226,178,74,.35))}
+.hat{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-weight:800;font-size:54px;line-height:1;text-align:center;letter-spacing:-.5px;
+  background:linear-gradient(180deg,#FFF1C4,#E2B24A 55%,#9A6A1E);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none}
+.en{font-family:"IM Fell English";font-style:italic;text-align:center;color:#B9AE8E;font-size:17px;margin-top:8px}
+.lede{text-align:center;font-weight:300;font-size:19px;line-height:1.55;margin:22px auto 0;max-width:24ch;color:#DCD3BA}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:99px;
+  background:linear-gradient(180deg,#F0C766,#C89232);color:#24170A;font:500 19px "Frank Ruhl Libre";
+  box-shadow:0 0 0 1px #FFE3A0 inset,0 10px 30px rgba(226,178,74,.35)}
+.by{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:12px;color:#A3A0B3}
+.by img{height:15px;opacity:.75}
+/* question */
+.prog{display:flex;gap:5px;margin-top:4px}
+.prog i{flex:1;height:3px;border-radius:2px;background:rgba(233,223,196,.16)}
+.prog i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.qhat{width:72px;height:72px;margin:44px auto 0;display:block;color:var(--gold)}
+.qhat{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.whisper{font-family:"IM Fell English";font-style:italic;text-align:center;color:#B9AE8E;font-size:15px;margin-top:10px}
+.q{font-size:29px;font-weight:500;line-height:1.28;text-align:center;margin-top:16px}
+.ans{list-style:none;padding:0;margin-top:auto;display:flex;flex-direction:column}
+.ans li{padding:17px 6px;border-top:1px solid rgba(233,223,196,.14);font-size:18px;font-weight:300;display:flex;gap:14px;align-items:center}
+.ans li::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);flex:none}
+.ans li.pick{color:#FFE9B0;font-weight:500}
+.ans li.pick::before{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+/* result */
+.banner{width:150px;height:200px;margin:44px auto 0;position:relative;
+  background:linear-gradient(180deg,#B32222,#7A1010);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);
+  display:grid;place-items:center;box-shadow:inset 0 0 0 4px #D3A625}
+.banner::after{content:"";position:absolute;inset:8px 8px 22px;border:1.5px solid #D3A625;clip-path:inherit}
+.banner svg{width:78px;color:#E8C35A}
+.house{font-weight:800;font-size:50px;text-align:center;margin-top:18px;color:#F4D27A;text-shadow:0 0 30px rgba(226,140,60,.45)}
+.bars{margin-top:22px;display:flex;flex-direction:column;gap:11px}
+.bar{display:grid;grid-template-columns:76px 1fr 40px;align-items:center;gap:10px;font-size:15px}
+.bar span:last-child{font-family:"IM Fell English";font-size:16px;text-align:left;direction:ltr}
+.track{height:6px;border-radius:3px;background:rgba(233,223,196,.1);overflow:hidden}
+.track i{display:block;height:100%;border-radius:3px}
+.near{text-align:center;color:#B9AE8E;font-size:15px;margin-top:18px}
+.stat{text-align:center;color:#8B889B;font-size:13px;margin-top:6px;color:#A3A0B3}
+.btn.ghost{margin-top:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<p class="cap"><b>כיוון א · האולם הגדול בלילה</b>תקרה מכושפת של כוכבים, נרות מרחפים וזהב חם על כחול לילה. הכי קולנועי מבין השלושה. הכותרות ב־Frank Ruhl Libre, ובאנגלית IM Fell English, שנראה כמו דפוס של ספר ישן.</p>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="hat" viewBox="0 0 120 120">
+  <path d="M8 97C30 86 90 86 112 97C92 106 28 106 8 97Z"/>
+  <path d="M28 93C33 72 43 55 51 41C57 30 67 22 82 12C76 23 73 30 76 37C71 41 66 45 69 52C77 64 85 78 92 93"/>
+  <path d="M45 72C52 77 62 77 69 70"/><path d="M43 59C47 56 51 56 55 59"/><path d="M61 56C64 53 68 53 72 56"/>
+ </symbol>
+</svg>
+
+<div class="row">
+ <!-- opening -->
+ <div class="phone"><div class="ceil"></div>
+  <i class="candle c1"></i><i class="candle c2"></i><i class="candle c3"></i><i class="candle c4"></i>
+  <div class="scr">
+   <div class="top"><span>הוגוורטס</span><span class="lang">English</span></div>
+   <svg class="hat"><use href="#hat"/></svg>
+   <h1>מצנפת המיון</h1>
+   <p class="en">The Sorting Hat</p>
+   <p class="lede">שבו על השרפרף. המצנפת תקרא לכם את הראש.</p>
+   <div class="btn">לחבוש את המצנפת</div>
+   <div class="by"><span>נבנה ב־</span><img src="assets/htz-logo-white.svg" alt="H.T.Z Studios"></div>
+  </div>
+ </div>
+ <!-- question -->
+ <div class="phone"><div class="ceil"></div><i class="candle c2"></i><i class="candle c4"></i>
+  <div class="scr">
+   <div class="top"><span>שאלה 4</span><span>עוד כמה</span></div>
+   <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <svg class="qhat"><use href="#hat"/></svg>
+   <p class="whisper">״מעניין... מאוד מעניין...״</p>
+   <p class="q">דלת נעולה בקומה השלישית. מאחוריה משהו לוחש את השם שלך.</p>
+   <ul class="ans">
+    <li>פותח אותה עכשיו, לפני שאתחרט</li>
+    <li class="pick">קודם מברר מה נמצא שם</li>
+    <li>קורא לחבר שיבוא איתי</li>
+    <li>שואל את עצמי מי ירוויח מזה שאפתח</li>
+   </ul>
+  </div>
+ </div>
+ <!-- result -->
+ <div class="phone"><div class="ceil"></div><i class="candle c1"></i><i class="candle c3"></i>
+  <div class="scr">
+   <div class="top"><span>המצנפת החליטה</span><span class="lang">שיתוף</span></div>
+   <div class="banner"><svg viewBox="0 0 120 120" style="color:#E8C35A"><use href="#hat" style="fill:none;stroke:currentColor;stroke-width:3"/></svg></div>
+   <p class="house">גריפינדור!</p>
+   <div class="bars">
+    <div class="bar"><span>גריפינדור</span><div class="track"><i style="width:46%;background:var(--g)"></i></div><span>46%</span></div>
+    <div class="bar"><span>רייבנקלו</span><div class="track"><i style="width:27%;background:var(--r)"></i></div><span>27%</span></div>
+    <div class="bar"><span>הפלפאף</span><div class="track"><i style="width:17%;background:var(--h)"></i></div><span>17%</span></div>
+    <div class="bar"><span>סלית׳רין</span><div class="track"><i style="width:10%;background:var(--s)"></i></div><span>10%</span></div>
+   </div>
+   <p class="near">כמעט רייבנקלו. המצנפת התלבטה.</p>
+   <p class="stat">31% מכל מי שנמיין כאן הגיעו לגריפינדור</p>
+   <div class="btn ghost">לשתף את התוצאה</div>
+  </div>
+ </div>
+</div>
+</body>
+</html>

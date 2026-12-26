@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כיוון ב · קלף ודיו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#E8D9B5;--edge:#B8945A;--ink:#2A1E14;--wax:#8E1F1F;--faded:#5E4B36}
+*{box-sizing:border-box;margin:0}
+body{background:#3A2C1E;color:var(--ink);font-family:"Frank Ruhl Libre",serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px 60px}
+.cap{font-size:15px;color:#D8C7A2;text-align:center;max-width:60ch;line-height:1.6}
+.cap b{color:#F3E6C6;font-weight:500;font-size:22px;display:block;margin-bottom:6px}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.phone{width:360px;height:740px;border-radius:44px;overflow:hidden;position:relative;isolation:isolate;
+  box-shadow:0 0 0 10px #1E160E,0 40px 80px rgba(0,0,0,.55);background:var(--parch)}
+/* paper: fibres, foxing and burnt edge, all CSS */
+.paper{position:absolute;inset:0;z-index:-1;
+  background:
+   radial-gradient(60% 40% at 20% 15%,rgba(255,250,230,.55),transparent 70%),
+   radial-gradient(14px 10px at 78% 22%,rgba(140,100,50,.18),transparent 70%),
+   radial-gradient(22px 16px at 14% 72%,rgba(140,100,50,.14),transparent 70%),
+   radial-gradient(9px 7px at 63% 88%,rgba(140,100,50,.2),transparent 70%),
+   radial-gradient(130% 100% at 50% 50%,transparent 58%,rgba(120,80,35,.45) 92%,rgba(70,40,15,.75)),
+   repeating-linear-gradient(97deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px),
+   var(--parch)}
+.paper::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 30px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--faded)}
+.lang{font-family:"IM Fell English";font-style:italic;font-size:15px;border-bottom:1px solid currentColor}
+.hat{width:200px;height:200px;margin:96px auto 0;display:block;color:var(--ink)}
+.hat{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.6s cubic-bezier(.6,.05,.3,1) forwards;filter:url(#bleed)}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font-family:"Noto Rashi Hebrew";font-weight:900;font-size:58px;line-height:1;text-align:center;margin-top:6px;letter-spacing:-.5px}
+.en{font-family:"IM Fell English";font-style:italic;text-align:center;color:var(--faded);font-size:18px;margin-top:6px}
+.lede{text-align:center;font-size:19px;line-height:1.6;margin:20px auto 0;max-width:23ch}
+.btn{margin-top:auto;height:58px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--ink);color:#F3E6C6;font:500 19px "Frank Ruhl Libre";box-shadow:0 2px 0 #000,0 10px 24px rgba(60,35,10,.35)}
+.btn .seal{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C24040,var(--wax) 60%,#5A1010);
+  box-shadow:0 0 0 2px #6A1414}
+.by{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:12px;color:var(--faded)}
+.by img{height:15px;opacity:.8}
+/* question */
+.folio{font-family:"IM Fell English";font-style:italic;font-size:16px;color:var(--faded)}
+.q{font-family:"Noto Rashi Hebrew";font-weight:700;font-size:30px;line-height:1.35;margin-top:70px}
+.note{font-size:15px;color:var(--faded);margin-top:14px;font-style:italic}
+.ans{list-style:none;padding:0;margin-top:auto}
+.ans li{font-size:19px;padding:16px 4px;border-top:1px solid rgba(42,30,20,.22);position:relative}
+.ans li.pick{font-weight:500}
+.ans li.pick::after{content:"";position:absolute;inset:8px -8px;border:2.2px solid var(--wax);border-radius:46% 54% 48% 52%/60% 44% 56% 40%;
+  transform:rotate(-1.5deg);filter:url(#bleed)}
+.drops{position:absolute;left:44px;top:140px;width:60px;height:60px;
+  background:radial-gradient(circle at 30% 30%,rgba(42,30,20,.75) 0 6px,transparent 7px),radial-gradient(circle at 70% 64%,rgba(42,30,20,.6) 0 3px,transparent 4px),radial-gradient(circle at 46% 80%,rgba(42,30,20,.5) 0 2px,transparent 3px);filter:url(#bleed)}
+/* result */
+.letter{margin-top:34px;font-family:"Noto Rashi Hebrew";font-size:19px;line-height:1.5}
+.house{font-family:"Noto Rashi Hebrew";font-weight:900;font-size:56px;text-align:center;margin:12px 0 4px;color:var(--wax)}
+.waxs{width:96px;height:96px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#C64848,#9A2222 50%,#5A0F0F);
+  box-shadow:0 6px 14px rgba(60,10,10,.45),inset 0 -6px 10px rgba(0,0,0,.25);
+  clip-path:polygon(50% 0,62% 4%,74% 2%,82% 12%,94% 16%,96% 30%,100% 44%,96% 58%,99% 72%,88% 82%,80% 94%,66% 96%,52% 100%,38% 96%,24% 98%,16% 86%,4% 78%,2% 62%,0 48%,4% 34%,2% 20%,14% 12%,26% 4%,38% 2%)}
+.waxs svg{width:56px;color:#E9B3A0}
+.waxs svg{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tally{margin-top:20px}
+.tally div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px dashed rgba(42,30,20,.3);font-size:17px}
+.tally em{font-family:"IM Fell English";font-style:normal;font-size:20px;direction:ltr}
+.near{font-size:15px;color:var(--faded);text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <filter id="bleed"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2"/></filter>
+ <symbol id="hat" viewBox="0 0 120 120">
+  <path d="M8 97C30 86 90 86 112 97C92 106 28 106 8 97Z"/>
+  <path d="M28 93C33 72 43 55 51 41C57 30 67 22 82 12C76 23 73 30 76 37C71 41 66 45 69 52C77 64 85 78 92 93"/>
+  <path d="M45 72C52 77 62 77 69 70"/><path d="M43 59C47 56 51 56 55 59"/><path d="M61 56C64 53 68 53 72 56"/>
+ </symbol>
+</svg>
+
+<p class="cap"><b>כיוון ב · קלף ודיו</b>הכול כתוב בדיו על קלף ישן. המצנפת מצוירת בקו אחד, כמו החתימה של החברה, והתשובה שנבחרת מסומנת בעיגול דיו. התוצאה מגיעה כמכתב עם חותם שעווה. הכותרות בכתב רש״י, והגוף ב־Frank Ruhl Libre.</p>
+
+<div class="row">
+ <div class="phone"><div class="paper"></div>
+  <div class="scr">
+   <div class="top"><span>הוגוורטס</span><span class="lang">English</span></div>
+   <svg class="hat"><use href="#hat"/></svg>
+   <h1>מצנפת המיון</h1>
+   <p class="en">The Sorting Hat</p>
+   <p class="lede">שבו על השרפרף. המצנפת תקרא לכם את הראש.</p>
+   <div class="btn"><span class="seal"></span>לחבוש את המצנפת</div>
+   <div class="by"><span>נבנה ב־</span><img src="assets/htz-logo-black.svg" alt="H.T.Z Studios"></div>
+  </div>
+ </div>
+
+ <div class="phone"><div class="paper"></div><i class="drops"></i>
+  <div class="scr">
+   <div class="top"><span class="folio">iv.</span><span>שאלה 4</span></div>
+   <p class="q">דלת נעולה בקומה השלישית. מאחוריה משהו לוחש את השם שלך.</p>
+   <p class="note">״מעניין... מאוד מעניין...״</p>
+   <ul class="ans">
+    <li>פותח אותה עכשיו, לפני שאתחרט</li>
+    <li class="pick">קודם מברר מה נמצא שם</li>
+    <li>קורא לחבר שיבוא איתי</li>
+    <li>שואל את עצמי מי ירוויח מזה שאפתח</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="phone"><div class="paper"></div>
+  <div class="scr">
+   <div class="top"><span>מכתב מהמצנפת</span><span class="lang">לשתף</span></div>
+   <p class="letter">לכבוד הנמיין החדש,<br>אחרי עיון רב, מקומך הוא ב־</p>
+   <p class="house">גריפינדור</p>
+   <div class="waxs"><svg viewBox="0 0 120 120"><use href="#hat"/></svg></div>
+   <div class="tally">
+    <div><span>גריפינדור</span><em>46%</em></div>
+    <div><span>רייבנקלו</span><em>27%</em></div>
+    <div><span>הפלפאף</span><em>17%</em></div>
+    <div><span>סלית׳רין</span><em>10%</em></div>
+   </div>
+   <p class="near">כמעט רייבנקלו. 31% מהנמיינים כאן הגיעו לגריפינדור.</p>
+   <div class="btn">לשלוח לחברים</div>
+  </div>
+ </div>
+</div>
+</body>
+</html>

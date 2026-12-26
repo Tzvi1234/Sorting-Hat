@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כיוון ג · משרד המנהל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Grenze+Gotisch:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#2B1A12;--wood2:#3D261A;--brass:#C29545;--brass2:#7E5A22;--silver:#C3CCD3;--velvet:#5E1622;--candle:#F2D9A0}
+*{box-sizing:border-box;margin:0}
+body{background:#140C08;color:var(--candle);font-family:"Bellefair",serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px 60px}
+.cap{font-size:16px;color:#BFA98A;text-align:center;max-width:60ch;line-height:1.6}
+.cap b{color:#F2D9A0;font-weight:400;font-size:24px;display:block;margin-bottom:6px}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.phone{width:360px;height:740px;border-radius:44px;overflow:hidden;position:relative;isolation:isolate;
+  box-shadow:0 0 0 10px #0C0705,0 40px 80px rgba(0,0,0,.6)}
+.wood{position:absolute;inset:0;z-index:-1;
+  background:
+   radial-gradient(70% 45% at 50% 30%,rgba(242,217,160,.16),transparent 70%),
+   repeating-linear-gradient(88deg,rgba(0,0,0,.18) 0 1px,transparent 1px 9px),
+   repeating-linear-gradient(91deg,rgba(255,200,140,.04) 0 3px,transparent 3px 23px),
+   linear-gradient(180deg,var(--wood2),var(--wood) 70%,#1A0F0A)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 28px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#BFA98A}
+.lang{font-family:"Cormorant Garamond";font-size:15px;padding:3px 12px;border-radius:99px;border:1px solid rgba(194,149,69,.5)}
+/* the brass orrery */
+.orr{width:270px;height:270px;margin:56px auto 0;position:relative}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--brass);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 1px 0 rgba(255,230,170,.25)}
+.r1{inset:0;border-width:7px;border-color:var(--brass2) var(--brass) var(--brass) var(--brass2);
+  background:repeating-conic-gradient(from 0deg,rgba(242,217,160,.55) 0 .4deg,transparent .4deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 118px,#000 119px);mask:radial-gradient(circle,transparent 118px,#000 119px);
+  animation:spin 60s linear infinite}
+.r2{inset:28px;transform:rotateX(64deg);animation:tilt 14s linear infinite;border-color:var(--silver)}
+.r3{inset:46px;transform:rotateY(62deg);animation:tilt2 18s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@keyframes tilt{to{transform:rotateX(64deg) rotate(360deg)}}
+@keyframes tilt2{to{transform:rotateY(62deg) rotate(-360deg)}}
+.orr .hat{position:absolute;inset:70px;color:var(--candle)}
+.hat{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sig{position:absolute;font-family:"Grenze Gotisch";font-size:15px;color:var(--brass)}
+.sg{top:-4px;left:50%;transform:translateX(-50%)}.ss{bottom:-6px;left:50%;transform:translateX(-50%)}
+.sr{right:-12px;top:50%;transform:translateY(-50%)}.sh{left:-12px;top:50%;transform:translateY(-50%)}
+h1{font-weight:400;font-size:52px;text-align:center;line-height:1;margin-top:30px;color:#F6E3B4}
+.en{font-family:"Grenze Gotisch";font-weight:500;text-align:center;color:var(--brass);font-size:22px;margin-top:6px}
+.lede{text-align:center;font-size:20px;line-height:1.5;margin:16px auto 0;max-width:24ch;color:#E2CDA3}
+.btn{margin-top:auto;height:58px;border-radius:99px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#7A2230,var(--velvet));color:#F6E3B4;font-size:21px;
+  box-shadow:inset 0 0 0 1.5px var(--brass),0 8px 0 #2A0A10,0 16px 30px rgba(0,0,0,.5)}
+.by{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:13px;color:#A8957A}
+.by img{height:15px;opacity:.8}
+/* question: memory in the pensieve */
+.pensieve{width:240px;height:110px;margin:40px auto 0;border-radius:50%;position:relative;
+  background:radial-gradient(60% 60% at 50% 45%,#E6EEF2,#93A3AE 45%,#3F4A52 80%);
+  box-shadow:0 0 0 6px var(--brass2),0 0 0 8px var(--brass),0 18px 30px rgba(0,0,0,.6);overflow:hidden}
+.pensieve::before,.pensieve::after{content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.55),transparent 30%,rgba(255,255,255,.35),transparent 60%);
+  animation:spin 9s linear infinite;mix-blend-mode:screen}
+.pensieve::after{animation-duration:14s;animation-direction:reverse;opacity:.6}
+.q{font-size:30px;line-height:1.3;text-align:center;margin-top:30px;color:#F6E3B4}
+.ans{list-style:none;padding:0;margin-top:auto}
+.ans li{font-size:20px;padding:15px 8px;border-top:1px solid rgba(194,149,69,.28);display:flex;align-items:center;gap:14px;color:#E2CDA3}
+.ans li::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,#F2D38A,var(--brass2));box-shadow:0 1px 2px #000}
+.ans li.pick{color:#FFF1C8}
+.ans li.pick::before{background:radial-gradient(circle at 35% 30%,#FF9AA8,#9B2233)}
+.count{font-family:"Cormorant Garamond";font-style:italic;font-size:17px;color:var(--brass)}
+/* result: needle on a dial */
+.dial{width:270px;height:270px;margin:40px auto 0;border-radius:50%;position:relative;
+  background:conic-gradient(from -90deg,#9C1C1C 0 46%,#24407A 46% 73%,#C9A02A 73% 90%,#1F5A3A 90%);
+  box-shadow:0 0 0 8px var(--brass2),0 0 0 10px var(--brass),0 20px 40px rgba(0,0,0,.6)}
+.dial::before{content:"";position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,#3D261A,#22140D);
+  box-shadow:inset 0 0 0 2px var(--brass)}
+.needle{position:absolute;left:50%;top:50%;width:4px;height:118px;margin-left:-2px;transform-origin:50% 0;
+  transform:rotate(173deg);background:linear-gradient(var(--candle),var(--brass));border-radius:2px;animation:settle 2.4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes settle{from{transform:rotate(20deg)}}
+.dial .pin{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6E3B4,var(--brass2))}
+.dial .label{position:absolute;inset:0;display:grid;place-items:center;padding-top:96px;font-size:34px;color:#F6E3B4}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:24px;font-size:17px}
+.legend span{display:flex;justify-content:space-between;border-bottom:1px solid rgba(194,149,69,.25);padding:4px 0}
+.legend em{font-family:"Cormorant Garamond";font-style:normal;color:var(--brass)}
+.near{text-align:center;color:#BFA98A;font-size:16px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="hat" viewBox="0 0 120 120">
+  <path d="M8 97C30 86 90 86 112 97C92 106 28 106 8 97Z"/>
+  <path d="M28 93C33 72 43 55 51 41C57 30 67 22 82 12C76 23 73 30 76 37C71 41 66 45 69 52C77 64 85 78 92 93"/>
+  <path d="M45 72C52 77 62 77 69 70"/><path d="M43 59C47 56 51 56 55 59"/><path d="M61 56C64 53 68 53 72 56"/>
+ </symbol>
+</svg>
+
+<p class="cap"><b>כיוון ג · משרד המנהל</b>עץ כהה, פליז וקטיפה. כלי מדידה מסתובבים סביב המצנפת, השאלות עולות מתוך קערת זיכרונות, והתוצאה היא מחוג שנעצר על הבית. הכותרות ב־Bellefair, ובאנגלית Grenze Gotisch, כתב גותי.</p>
+
+<div class="row">
+ <div class="phone"><div class="wood"></div>
+  <div class="scr">
+   <div class="top"><span>הוגוורטס</span><span class="lang">English</span></div>
+   <div class="orr">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <svg class="hat" viewBox="0 0 120 120"><use href="#hat"/></svg>
+    <span class="sig sg">G</span><span class="sig sr">R</span><span class="sig ss">S</span><span class="sig sh">H</span>
+   </div>
+   <h1>מצנפת המיון</h1>
+   <p class="en">The Sorting Hat</p>
+   <p class="lede">שבו על השרפרף. המצנפת תקרא לכם את הראש.</p>
+   <div class="btn">לחבוש את המצנפת</div>
+   <div class="by"><span>נבנה ב־</span><img src="assets/htz-logo-white.svg" alt="H.T.Z Studios"></div>
+  </div>
+ </div>
+
+ <div class="phone"><div class="wood"></div>
+  <div class="scr">
+   <div class="top"><span>שאלה 4</span><span class="count">iv / x</span></div>
+   <div class="pensieve"></div>
+   <p class="q">דלת נעולה בקומה השלישית. מאחוריה משהו לוחש את השם שלך.</p>
+   <ul class="ans">
+    <li>פותח אותה עכשיו, לפני שאתחרט</li>
+    <li class="pick">קודם מברר מה נמצא שם</li>
+    <li>קורא לחבר שיבוא איתי</li>
+    <li>שואל את עצמי מי ירוויח מזה שאפתח</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="phone"><div class="wood"></div>
+  <div class="scr">
+   <div class="top"><span>המצנפת החליטה</span><span class="lang">לשתף</span></div>
+   <div class="dial"><div class="label">גריפינדור</div><div class="needle"></div><div class="pin"></div></div>
+   <div class="legend">
+    <span>גריפינדור<em>46%</em></span><span>רייבנקלו<em>27%</em></span>
+    <span>הפלפאף<em>17%</em></span><span>סלית׳רין<em>10%</em></span>
+   </div>
+   <p class="near">כמעט רייבנקלו. 31% מהנמיינים כאן הגיעו לגריפינדור.</p>
+   <div class="btn">לשתף את התוצאה</div>
+  </div>
+ </div>
+</div>
+</body>
+</html>

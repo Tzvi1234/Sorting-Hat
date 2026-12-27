@@ -1,0 +1,158 @@
+/* Sorting Hat · prototype, antique direction (no glass)
+   8-point grid, major-third type scale, one display face (Sorting Hat Display, ours) and one reading face (Bona Nova). */
+@font-face{font-family:"Sorting Hat Display";src:url(fonts/SortingHatDisplay.woff2) format("woff2");font-display:swap}
+:root{
+  --s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:40px;--s-6:48px;--s-8:64px;--s-10:80px;
+  --t-xs:12px;--l-xs:16px;--t-sm:14px;--l-sm:24px;--t-md:16px;--l-md:24px;--t-lg:20px;--l-lg:32px;
+  --t-xl:25px;--l-xl:32px;--t-2xl:31px;--l-2xl:40px;--t-3xl:39px;--l-3xl:48px;--t-4xl:49px;--l-4xl:56px;--t-5xl:61px;--l-5xl:64px;
+  --f-display:"Sorting Hat Display","Bona Nova",serif;
+  --f-read:"Bona Nova","Frank Ruhl Libre",serif;
+  /* text on candlelit dark: warm, never white */
+  --ink-1:#F3E7CC;   /* primary text  (13.9:1 on #0E0A07) */
+  --ink-2:#CDBB98;   /* secondary     (9.6:1) */
+  --ink-3:#A8936C;   /* quiet meta    (6.1:1) */
+  --gold-1:#FBEFC8;--gold-2:#E2C07A;--gold-3:#B48A45;--gold-4:#6E4F22;
+  --ground:#0E0A07;
+  --ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.7,0,.84,0);--ease-pen:cubic-bezier(.6,.05,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000}
+body{color:var(--ink-1);font-family:var(--f-read);font-size:var(--t-md);line-height:var(--l-md);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+
+/* the app is a phone-shaped stage; on a computer it sits in the middle of the living hall */
+.app{position:relative;width:100%;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;isolation:isolate;background:var(--ground)}
+@media (min-width:700px){
+  body{display:grid;place-items:center;background:#050403}
+  .app{height:min(100dvh,920px);border-radius:32px;box-shadow:0 0 0 1px rgba(226,192,122,.18),0 40px 120px rgba(0,0,0,.9)}
+}
+
+/* layer 0: film */
+.film{position:absolute;inset:0;z-index:-5;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--fx,17%) var(--fy,71%);
+  transition:opacity 900ms var(--ease-out),transform 1600ms var(--ease-in),filter 900ms}
+.film .hat{opacity:0;transition:opacity 500ms}
+.app[data-film] #vHall{opacity:0}
+.app[data-film="wake"] #vWake,.app[data-film="think"] #vThink,.app[data-film="shout"] #vShout{opacity:1}
+.app[data-dive] #vHall{transform:scale(2.6);filter:brightness(1.4)}
+.shade{position:absolute;inset:0;z-index:-4;pointer-events:none;transition:background 900ms;
+  background:linear-gradient(180deg,rgba(14,10,7,.55) 0%,rgba(14,10,7,0) 18%,rgba(14,10,7,0) 46%,rgba(14,10,7,.88) 70%,var(--ground) 100%)}
+.app[data-screen="quiz"] .shade{background:linear-gradient(180deg,rgba(14,10,7,.5) 0%,rgba(14,10,7,0) 14%,rgba(14,10,7,.2) 30%,rgba(14,10,7,.94) 52%,var(--ground) 70%)}
+.app[data-screen="think"] .shade,.app[data-screen="result"] .shade{background:radial-gradient(90% 60% at 50% 40%,rgba(14,10,7,.35),rgba(14,10,7,.96) 75%)}
+.amb{position:absolute;inset:0;z-index:-3;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(70% 45% at 50% 30%,rgba(255,196,120,.45),transparent 70%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+.flash{position:absolute;inset:0;z-index:21;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#FFF6DA,rgba(255,214,140,.6) 30%,transparent 70%)}
+.flash.go{animation:flash 900ms var(--ease-out)}
+@keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+/* gilded corners: one real brass bracket, mirrored four times */
+.corners i{position:absolute;width:88px;height:88px;z-index:5;pointer-events:none;background:url(../img/parts/corner.png) 0 0/contain no-repeat;opacity:.9;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.corners i:nth-child(1){top:var(--s-1);left:var(--s-1)}
+.corners i:nth-child(2){top:var(--s-1);right:var(--s-1);transform:scaleX(-1)}
+.corners i:nth-child(3){bottom:var(--s-1);left:var(--s-1);transform:scaleY(-1)}
+.corners i:nth-child(4){bottom:var(--s-1);right:var(--s-1);transform:scale(-1)}
+
+.top{position:absolute;top:var(--s-4);inset-inline:var(--s-6);z-index:6;display:flex;justify-content:space-between;align-items:center}
+.ic{height:var(--s-5);min-width:var(--s-5);display:inline-flex;align-items:center;gap:var(--s-1);border-radius:99px;
+  font-family:var(--f-display);font-size:var(--t-sm);color:var(--gold-2);transition:transform 200ms var(--ease-out)}
+.ic img{width:var(--s-5);height:var(--s-5);filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.ic:active{transform:scale(.92)}
+.ic:focus-visible,.plate:focus-visible,.ans button:focus-visible{outline:2px solid var(--gold-1);outline-offset:4px}
+
+/* screens */
+.scr{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:var(--s-12,96px) var(--s-4) var(--s-6)}
+
+/* gilded display type: our own face, filled with gold, pressed into the dark */
+.gild{font-family:var(--f-display);font-weight:400;color:var(--gold-2);
+  background:linear-gradient(180deg,var(--gold-1) 8%,var(--gold-2) 42%,var(--gold-3) 72%,#E9CF8E 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,240,200,.25)) drop-shadow(0 2px 0 rgba(30,16,4,.95)) drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+
+.orn{height:var(--s-5);background:url(../img/parts/ornament.png) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8))}
+.intro .title{margin-top:auto;text-align:center}
+.intro h1{font-size:68px;line-height:72px;margin-top:var(--s-1)}
+.sub{font-family:var(--f-display);font-size:var(--t-lg);line-height:var(--l-lg);letter-spacing:.14em;color:var(--gold-3);direction:ltr}
+.lede{font-size:var(--t-lg);line-height:var(--l-lg);color:var(--ink-1);font-style:italic;margin:var(--s-2) auto 0;max-width:24ch;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+
+/* the button: a real leather plate with a brass rim */
+.plate{position:relative;height:72px;margin-top:var(--s-4);display:grid;place-items:center;
+  background:url(../img/parts/plate.png) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));
+  transition:transform 240ms var(--ease-out),filter 240ms}
+.plate span{font-family:var(--f-display);font-size:var(--t-xl);line-height:1;color:var(--gold-1);text-shadow:0 2px 0 rgba(20,10,2,.9),0 0 16px rgba(255,200,120,.25);padding-top:4px}
+.plate:hover{filter:drop-shadow(0 10px 18px rgba(0,0,0,.7)) brightness(1.12)}
+.plate:active{transform:scale(.97)}
+.plate.small{height:60px;flex:1;margin:0}
+.plate.small span{font-size:var(--t-lg)}
+.by{display:flex;align-items:center;justify-content:center;gap:var(--s-1);margin-top:var(--s-3);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);text-decoration:none}
+.by img{height:16px;opacity:.8}
+
+/* quiz */
+.quiz{padding-top:96px}
+.count{display:flex;gap:var(--s-1);justify-content:center}
+.count i{width:8px;height:8px;rotate:45deg;border:1px solid var(--gold-3);transition:background 400ms,box-shadow 400ms}
+.count i.on{background:var(--gold-2);box-shadow:0 0 0 3px rgba(226,192,122,.18)}
+.qnum{text-align:center;font-family:var(--f-display);color:var(--gold-3);font-size:var(--t-md);margin-top:var(--s-1)}
+.quiz .voice{margin-top:auto}
+.voice{font-style:italic;color:var(--gold-2);text-align:center;font-size:var(--t-md);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.q{font-family:var(--f-read);font-weight:700;font-size:var(--t-2xl);line-height:var(--l-2xl);text-align:center;margin-top:var(--s-1);text-wrap:balance;color:var(--ink-1);text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.q .w{display:inline-block;opacity:0;filter:blur(6px);translate:0 6px;animation:ink 700ms var(--ease-out) forwards}
+@keyframes ink{to{opacity:1;filter:none;translate:0 0}}
+.ans{list-style:none;margin-top:var(--s-4)}
+.ans li{border-top:1px solid rgba(226,192,122,.22)}
+.ans li:last-child{border-bottom:1px solid rgba(226,192,122,.22)}
+.ans button{width:100%;min-height:var(--s-8);display:flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-2);text-align:start;
+  font-size:var(--t-lg);line-height:var(--l-lg);color:var(--ink-1);position:relative;opacity:0;translate:0 12px;animation:rise 600ms var(--ease-out) forwards;
+  transition:color 240ms,background 240ms}
+@keyframes rise{to{opacity:1;translate:0 0}}
+.ans button::before{content:"";width:10px;height:10px;rotate:45deg;border:1px solid var(--gold-3);flex:none;transition:all 240ms var(--ease-out)}
+.ans button:hover{color:var(--gold-1);background:linear-gradient(90deg,transparent,rgba(226,192,122,.08) 25%,rgba(226,192,122,.08) 75%,transparent)}
+.ans button:hover::before{border-color:var(--gold-1)}
+.ans button.pick{color:var(--gold-1);background:linear-gradient(90deg,transparent,rgba(226,192,122,.2) 25%,rgba(226,192,122,.2) 75%,transparent)}
+.ans button.pick::before{background:var(--gold-1);box-shadow:0 0 0 4px rgba(226,192,122,.25);scale:1.3}
+.quiz.leave .q,.quiz.leave .ans,.quiz.leave .voice{animation:leave 520ms var(--ease-in) forwards}
+@keyframes leave{to{opacity:0;filter:blur(8px);translate:0 -8px}}
+
+/* thinking: the orb, the four sigils circling, the numbers moving */
+.think{align-items:center;justify-content:center;gap:var(--s-4)}
+.think .voice{font-size:var(--t-lg)}
+.orbit{position:relative;width:320px;height:320px}
+.orb{position:absolute;left:50%;top:50%;width:150px;margin:-88px 0 0 -75px;filter:drop-shadow(0 0 40px rgba(140,170,255,.35));animation:orb 2.4s ease-in-out infinite}
+@keyframes orb{50%{filter:drop-shadow(0 0 64px rgba(170,190,255,.55)) brightness(1.15)}}
+.ring{position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(226,192,122,.25);animation:spin 30s linear infinite}
+.sig{position:absolute;left:50%;top:50%;width:84px;margin:-42px 0 0 -42px;text-align:center;transition:transform 900ms var(--ease-out),opacity 600ms}
+.sig img{width:84px;height:84px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.sig b{display:block;font-family:var(--f-display);font-weight:400;font-size:var(--t-lg);color:var(--gold-1);direction:ltr;text-shadow:0 2px 4px #000}
+@keyframes spin{to{rotate:360deg}}
+
+/* result */
+.result{align-items:center;padding-top:88px}
+.crest{width:200px;height:240px;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8));opacity:0;transform:translateY(-40px) scale(.7)}
+.result.in .crest{animation:land 1200ms var(--ease-out) forwards}
+@keyframes land{60%{opacity:1;transform:translateY(6px) scale(1.04)}100%{opacity:1;transform:none}}
+.house{font-size:var(--t-5xl);line-height:var(--l-5xl);margin-top:var(--s-2);opacity:0}
+.result.in .house{animation:rise 800ms 500ms var(--ease-out) forwards}
+.vals{color:var(--ink-2);font-style:italic;font-size:var(--t-lg);line-height:var(--l-lg);opacity:0}
+.result.in .vals{animation:rise 800ms 700ms var(--ease-out) forwards}
+.tally{list-style:none;width:100%;margin-top:var(--s-3)}
+.tally li{display:grid;grid-template-columns:32px 88px 1fr 48px;align-items:center;gap:var(--s-2);min-height:var(--s-6);border-top:1px solid rgba(226,192,122,.18);opacity:0}
+.result.in .tally li{animation:rise 600ms var(--ease-out) forwards}
+.tally li:last-child{border-bottom:1px solid rgba(226,192,122,.18)}
+.tally img{width:32px;height:32px}
+.tally .bar{height:6px;border-radius:3px;background:rgba(226,192,122,.12);overflow:hidden}
+.tally .bar i{display:block;height:100%;width:0;border-radius:3px;transition:width 1400ms var(--ease-out)}
+.tally em{font-style:normal;font-family:var(--f-display);font-size:var(--t-lg);color:var(--gold-1);direction:ltr;text-align:end}
+.near{color:var(--ink-2);text-align:center;margin-top:var(--s-2)}
+.acts{display:flex;gap:var(--s-2);align-items:center;width:100%;margin-top:auto}
+
+/* the wand follows the pointer; its tip is the hotspot */
+.wand{position:absolute;z-index:30;width:72px;left:0;top:0;pointer-events:none;opacity:0;transform-origin:97% 1%;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));transition:opacity 300ms}
+.app.has-wand .wand{opacity:1}
+.app.has-wand,.app.has-wand *{cursor:none}
+.wand.flick{animation:flick 380ms var(--ease-out)}
+@keyframes flick{40%{rotate:-18deg}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}

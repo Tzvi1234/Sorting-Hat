@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0A07">
+<title>מצנפת המיון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/SortingHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app" data-screen="intro">
+
+  <!-- layer 0: living film -->
+  <div class="film">
+    <video id="vHall" src="../video/hall.mp4" muted playsinline loop autoplay preload="auto" poster="../img/hall.jpg"></video>
+    <video class="hat" id="vWake" src="../video/hat-wake.mp4" muted playsinline preload="auto"></video>
+    <video class="hat" id="vThink" src="../video/hat-think.mp4" muted playsinline loop preload="auto"></video>
+    <video class="hat" id="vShout" src="../video/hat-shout.mp4" muted playsinline preload="auto"></video>
+  </div>
+  <div class="shade"></div>
+  <div class="amb"></div>
+  <canvas id="fx"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <!-- the frame: gilded corners -->
+  <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="top">
+    <button class="ic" id="btnLang" aria-label="English"><img src="../img/parts/ic-globe.png" alt=""><span data-t="langShort">EN</span></button>
+    <button class="ic" id="btnSound" aria-label="צליל" aria-pressed="false"><img src="../img/parts/ic-mute.png" alt="" id="imgSound"></button>
+  </header>
+
+  <!-- INTRO -->
+  <section class="scr intro" id="sIntro">
+    <div class="title">
+      <div class="orn"></div>
+      <h1 class="gild" data-t="title">מצנפת המיון</h1>
+      <p class="sub" data-t="sub">THE SORTING HAT</p>
+      <p class="lede" data-t="lede">שבו על השרפרף. המצנפת כבר מקשיבה.</p>
+    </div>
+    <button class="plate" id="btnStart"><span data-t="start">לחבוש את המצנפת</span></button>
+    <a class="by" href="https://htz-studios.com" target="_blank" rel="noopener"><span data-t="by">נבנה ב־</span><img src="../directions/assets/htz-logo-white.svg" alt="H.T.Z Studios"></a>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="scr quiz" id="sQuiz" hidden>
+    <div class="count" id="count" aria-hidden="true"></div>
+    <p class="qnum" id="qnum"></p>
+    <p class="voice" id="voice"></p>
+    <h2 class="q" id="qText"></h2>
+    <ul class="ans" id="ans"></ul>
+  </section>
+
+  <!-- THINKING -->
+  <section class="scr think" id="sThink" hidden>
+    <p class="voice" data-t="thinking">״קשה... מאוד קשה...״</p>
+    <div class="orbit" id="orbit">
+      <img class="orb" src="../img/parts/orb.png" alt="">
+      <div class="ring"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="scr result" id="sResult" hidden>
+    <img class="crest" id="crest" src="../img/crest-gryffindor-cut.png" alt="">
+    <h2 class="house gild" id="house"></h2>
+    <p class="vals" id="vals"></p>
+    <ol class="tally" id="tally"></ol>
+    <p class="near" id="near"></p>
+    <div class="acts">
+      <button class="plate small" id="btnShare"><span data-t="share">לשתף את התוצאה</span></button>
+      <button class="ic" id="btnAgain" aria-label="שוב"><img src="../img/parts/ic-restart.png" alt=""></button>
+    </div>
+  </section>
+
+  <img class="wand" id="wand" src="../img/parts/wand.png" alt="" aria-hidden="true">
+</div>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>גרסה 2 · עתיק</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#07080D;color:var(--bone);font-family:var(--f-he);font-size:var(--t-md);line-height:var(--l-md);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:var(--s-4);padding:var(--s-6) var(--s-3) var(--s-8)}
+.cap{text-align:center;max-width:64ch;color:var(--bone-2)}
+.cap b{display:block;color:var(--bone);font-size:var(--t-xl);line-height:var(--l-xl);font-weight:700;margin-bottom:var(--s-1)}
+.row{display:flex;gap:var(--s-4);flex-wrap:wrap;justify-content:center}
+.phone{width:392px;height:848px;border-radius:56px;overflow:hidden;position:relative;isolation:isolate;
+  box-shadow:0 0 0 8px #191A20,0 0 0 9px #2C2D35,0 48px 96px rgba(0,0,0,.7)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--s-8) var(--s-3) var(--s-4)}
+
+.photo{position:absolute;inset:-24px;z-index:-4;background:url(../img/hall.jpg) center 30%/cover;transform:scale(1.06);transition:transform .8s var(--ease-out)}
+.photo.dim{filter:brightness(.42) sepia(.25)}
+.scrim{position:absolute;inset:0;z-index:-3;
+  background:linear-gradient(180deg,rgba(10,8,6,.6) 0%,rgba(10,8,6,0) 20%,rgba(10,8,6,0) 44%,rgba(10,8,6,.9) 72%,#0A0806 100%)}
+.amb{position:absolute;inset:0;z-index:-2;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(60% 40% at 50% 34%,rgba(255,190,110,.5),transparent 70%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
+canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* the vignette of an old lens, part of the antique feel */
+.vig{position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(0,0,0,.75)}
+
+/* gold hairline frame, inset from the screen edge, with cut corners (Hogwarts Legacy menu language) */
+.frame{position:absolute;inset:var(--s-2);z-index:1;pointer-events:none;border:1px solid rgba(214,178,110,.45);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(214,178,110,.22);
+  clip-path:inherit}
+.corner{position:absolute;width:8px;height:8px;background:var(--gold);rotate:45deg;z-index:2}
+.k1{top:12px;left:50%;margin-left:-4px}.k2{bottom:12px;left:50%;margin-left:-4px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-title);font-size:var(--t-xs);line-height:var(--l-xs);letter-spacing:.2em;color:var(--gold)}
+.bar .he{font-family:var(--f-he);letter-spacing:0;font-size:var(--t-sm);color:var(--bone-2)}
+
+.hat{position:absolute;left:50%;top:128px;width:280px;height:420px;margin-left:-140px;z-index:0;
+  background:url(../img/hat-cut-sm.png) center/contain no-repeat;filter:drop-shadow(0 24px 40px rgba(0,0,0,.7));
+  animation:hover 6s ease-in-out infinite}
+@keyframes hover{50%{translate:0 -8px}}
+
+/* real gilded brass ornament, its black ground dropped with screen blending */
+.orn{height:48px;background:url(../img/ornament.jpg) center/auto 160% no-repeat;mix-blend-mode:screen;margin:0 calc(var(--s-1) * -1)}
+
+.title{margin-top:auto;text-align:center}
+h1{font-weight:700;font-size:var(--t-5xl);line-height:var(--l-5xl);color:var(--gold-hi);
+  background:linear-gradient(180deg,#FFF3CF 10%,#E3C27E 45%,#A77B36 80%,#E8CB8A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(40,22,6,.9)) drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.sub{font-family:var(--f-title);font-weight:500;font-size:var(--t-sm);line-height:var(--l-sm);letter-spacing:.32em;color:var(--gold);margin-top:var(--s-1)}
+.lede{font-size:var(--t-lg);line-height:var(--l-lg);color:var(--bone);margin:var(--s-2) auto 0;max-width:24ch;font-style:italic}
+
+/* the button: a dark plate with a gold double rule and chamfered ends */
+.btn{position:relative;height:var(--s-8);display:flex;align-items:center;justify-content:center;gap:var(--s-2);margin-top:var(--s-3);
+  font:700 var(--t-lg)/1 var(--f-he);color:var(--gold-hi);
+  background:linear-gradient(180deg,#3A2A16,#1E150B);
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,24px 100%,0 50%)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,24px 100%,0 50%,1.5px 50%,25px calc(100% - 1.5px),calc(100% - 25px) calc(100% - 1.5px),calc(100% - 1.5px) 50%,calc(100% - 25px) 1.5px,25px 1.5px,1.5px 50%)}
+.btn::after{content:"";position:absolute;inset:6px 30px;border-top:1px solid rgba(244,226,176,.25);border-bottom:1px solid rgba(0,0,0,.4)}
+.btn i{width:8px;height:8px;background:var(--gold);rotate:45deg}
+.by{display:flex;align-items:center;justify-content:center;gap:var(--s-1);margin-top:var(--s-2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--bone-2)}
+.by img{height:16px;opacity:.85}
+
+/* question */
+.count{display:flex;align-items:center;gap:var(--s-1);justify-content:center;margin-top:var(--s-3)}
+.count i{width:8px;height:8px;rotate:45deg;border:1px solid var(--gold)}
+.count i.on{background:var(--gold)}
+.voice{font-style:italic;color:var(--gold);text-align:center;margin-top:var(--s-5)}
+.q{font-weight:700;font-size:var(--t-2xl);line-height:var(--l-2xl);text-align:center;margin-top:var(--s-1);text-wrap:balance;color:var(--bone);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.ans{list-style:none;padding:0;margin-top:auto}
+.ans li{min-height:var(--s-8);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--s-2);
+  font-size:var(--t-lg);line-height:var(--l-lg);border-top:1px solid rgba(214,178,110,.25);position:relative}
+.ans li:last-child{border-bottom:1px solid rgba(214,178,110,.25)}
+.ans li::before{content:"";width:8px;height:8px;rotate:45deg;border:1px solid var(--gold);flex:none}
+.ans li.pick{color:var(--gold-hi);background:linear-gradient(90deg,transparent,rgba(214,178,110,.16) 30%,rgba(214,178,110,.16) 70%,transparent)}
+.ans li.pick::before{background:var(--gold-hi);box-shadow:0 0 0 3px rgba(214,178,110,.25)}
+
+/* result: a real parchment scroll under a real crest */
+.crest{width:192px;height:192px;margin:var(--s-1) auto 0;background:url(../img/crest-gryffindor-cut.png) center/contain no-repeat;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6));}
+.scroll{margin-top:auto;position:relative;padding:var(--s-4) var(--s-3) var(--s-3);color:#2B1C10;
+  background:url(../img/parchment.jpg) center/cover;box-shadow:0 16px 40px rgba(0,0,0,.6);
+  clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+.scroll .verdict{text-align:center;font-style:italic;color:#5A4026}
+.house{font-weight:700;font-size:var(--t-4xl);line-height:var(--l-4xl);text-align:center;color:#7A1414}
+.tally{margin-top:var(--s-2)}
+.tally div{display:flex;justify-content:space-between;align-items:baseline;min-height:var(--s-4);border-top:1px solid rgba(60,38,16,.25);font-size:var(--t-md)}
+.tally em{font-style:normal;font-family:var(--f-title);font-weight:700;font-size:var(--t-md);direction:ltr}
+.stat{text-align:center;font-size:var(--t-sm);line-height:var(--l-sm);color:#5A4026;margin-top:var(--s-1)}
+.scroll + .btn{margin-top:var(--s-2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="cap"><b>גרסה 2 · עתיק, בלי זכוכית</b>השפה של התפריטים ב־Hogwarts Legacy: מסגרת זהב דקה עם פינות חתוכות, כפתור שהוא לוח כהה עם שוליים מוזהבים, יהלומים קטנים במקום עיגולים, עיטור פליז אמיתי, ותוצאה על קלף אמיתי.</p>
+<div class="row">
+
+ <div class="phone" data-parallax>
+  <div class="photo" data-depth="12"></div><div class="scrim"></div><div class="amb"></div><canvas class="dust"></canvas><div class="vig"></div>
+  <div class="frame"></div><i class="corner k1"></i><i class="corner k2"></i>
+  <div class="hat" data-depth="28"></div>
+  <div class="scr">
+   <div class="bar"><span class="he">הוגוורטס</span><span>ENGLISH</span></div>
+   <div class="title">
+    <div class="orn"></div>
+    <h1>מצנפת המיון</h1>
+    <p class="sub">THE SORTING HAT</p>
+    <p class="lede">שבו על השרפרף. המצנפת כבר מקשיבה.</p>
+   </div>
+   <div class="btn"><i></i>לחבוש את המצנפת<i></i></div>
+   <div class="by"><span>נבנה ב־</span><img src="../directions/assets/htz-logo-white.svg" alt="H.T.Z Studios"></div>
+  </div>
+ </div>
+
+ <div class="phone" data-parallax>
+  <div class="photo dim" data-depth="8"></div><div class="amb"></div><canvas class="dust"></canvas><div class="vig"></div>
+  <div class="frame"></div><i class="corner k1"></i><i class="corner k2"></i>
+  <div class="scr">
+   <div class="bar"><span class="he">שאלה 4</span><span>IV</span></div>
+   <div class="count"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <p class="voice">״מעניין... מאוד מעניין...״</p>
+   <p class="q">דלת נעולה בקומה השלישית. מאחוריה משהו לוחש את השם שלך.</p>
+   <div class="orn" style="margin-top:var(--s-3)"></div>
+   <ul class="ans">
+    <li>פותח אותה עכשיו, לפני שאתחרט</li>
+    <li class="pick">קודם מברר מה נמצא שם</li>
+    <li>קורא לחבר שיבוא איתי</li>
+    <li>שואל מי ירוויח מזה שאפתח</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="phone" data-parallax>
+  <div class="photo dim" data-depth="8"></div><div class="amb"></div><canvas class="dust"></canvas><div class="vig"></div>
+  <div class="frame"></div><i class="corner k1"></i><i class="corner k2"></i>
+  <div class="scr">
+   <div class="bar"><span class="he">המצנפת החליטה</span><span>SHARE</span></div>
+   <div class="crest"></div>
+   <div class="scroll">
+    <p class="verdict">אחרי עיון רב, מקומך ב־</p>
+    <p class="house">גריפינדור</p>
+    <div class="tally">
+     <div><span>גריפינדור</span><em>46%</em></div>
+     <div><span>רייבנקלו</span><em>27%</em></div>
+     <div><span>הפלפאף</span><em>17%</em></div>
+     <div><span>סלית׳רין</span><em>10%</em></div>
+    </div>
+    <p class="stat">31% מהנמיינים כאן הגיעו לגריפינדור</p>
+   </div>
+   <div class="btn"><i></i>לשתף את התוצאה<i></i></div>
+  </div>
+ </div>
+
+</div>
+<script src="ambient.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/SortingHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../video/v2/dive.mp4" as="video" type="video/mp4">
+<link rel="preload" href="../img/v2/hat.webp" as="image">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -26,7 +26,6 @@
   <div class="film" aria-hidden="true">
     <video class="bg on" id="vIntro" src="../video/v2/intro-hat.mp4" muted playsinline loop autoplay preload="auto"></video>
     <video class="bg" id="vHall" src="../video/v2/hall-bg.mp4" muted playsinline loop preload="auto"></video>
-    <video class="bg" id="vDive" src="../video/v2/dive.mp4" muted playsinline preload="auto"></video>
   </div>
   <div class="shade" aria-hidden="true"></div>
   <video class="dust" id="vDust" src="../video/v2/dust.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
@@ -34,8 +33,27 @@
   <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <header class="top">
-    <button class="ic" id="btnLang" aria-label="English"><img src="../img/parts/ic-globe.png" alt=""><span data-t="langShort">EN</span></button>
+    <button class="back" id="btnBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span data-t="back">חזרה</span></button>
+    <div class="tools">
+      <button class="ic feed-btn" id="btnFeed" data-t-label="feedback" aria-label="משוב"><img src="../img/parts/ic-quill.png" alt=""></button>
+      <button class="ic" id="btnLang" aria-label="English"><img src="../img/parts/ic-globe.png" alt=""><span data-t="langShort">EN</span></button>
+    </div>
   </header>
+
+  <!-- feedback: sent to the studio's inbox through /sorting-hat/api/feedback; the page keeps nothing -->
+  <dialog class="feed" id="feed">
+    <form method="dialog" id="feedForm">
+      <h2 class="gild" data-t="feedTitle">מה דעתך?</h2>
+      <p data-t="feedLede">משהו לא ברור, שאלה שלא הסתדרה, או סתם מילה טובה. נשמח לשמוע.</p>
+      <textarea id="feedText" rows="4" maxlength="800" required data-t-ph="feedPh" placeholder="כתבו כאן..."></textarea>
+      <input type="text" id="feedHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p class="feed-err" id="feedErr" role="alert"></p>
+      <div class="feed-acts">
+        <button type="button" class="feed-x" id="feedClose" data-t="feedCancel">ביטול</button>
+        <button type="submit" class="plate small" id="feedSend"><span data-t="feedSend">שליחה</span></button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- INTRO -->
   <section class="scr intro" id="sIntro">
@@ -52,9 +70,9 @@
 
   <!-- QUESTION -->
   <section class="scr quiz" id="sQuiz" hidden>
+    <p class="say" id="say" aria-live="polite"></p>
     <div class="count" id="count" aria-hidden="true"></div>
     <div class="card" id="card">
-      <p class="voice" id="voice"></p>
       <h2 class="q" id="qText"></h2>
       <i class="rule" aria-hidden="true"></i>
       <ul class="ans" id="ans"></ul>
@@ -84,10 +102,16 @@
     <div class="acts">
       <button class="ic again" id="btnAgain" aria-label="שוב"><img src="../img/parts/ic-restart.png" alt=""></button>
       <button class="plate" id="btnShare"><span data-t="share">לשתף את התוצאה</span></button>
+      <button class="ic feed-btn" data-t-label="feedback" aria-label="משוב"><img src="../img/parts/ic-quill.png" alt=""></button>
     </div>
     <img class="prop books" src="../img/v2/books.webp" alt="" aria-hidden="true">
     <img class="prop scroll" src="../img/v2/scroll.webp" alt="" aria-hidden="true">
   </section>
+
+  <!-- the Hat: grows out of the start button, then presides over every question and answers back -->
+  <div class="hatbox" id="hatbox" aria-hidden="true">
+    <img class="hat" id="hat" src="../img/v2/hat.webp" alt="">
+  </div>
 
   <div class="toast" id="toast" role="status"></div>
 </div>

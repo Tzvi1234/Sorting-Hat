@@ -32,12 +32,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .film{position:absolute;inset:0;z-index:-5}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--d4) var(--ease)}
 .film video.on{opacity:1}
-#vDive{transition:opacity 800ms var(--io)}
 .shade{position:absolute;inset:0;z-index:-4;pointer-events:none;transition:opacity var(--d4) var(--ease);
   background:linear-gradient(180deg,rgba(14,10,7,.6) 0%,rgba(14,10,7,.1) 20%,rgba(14,10,7,.15) 42%,rgba(14,10,7,.9) 72%,var(--ground) 100%)}
 .app[data-screen="quiz"] .shade{background:linear-gradient(180deg,rgba(14,10,7,.7) 0%,rgba(14,10,7,.45) 30%,rgba(14,10,7,.9) 55%,var(--ground) 100%)}
 .app[data-screen="think"] .shade,.app[data-screen="result"] .shade{background:radial-gradient(100% 70% at 50% 34%,rgba(14,10,7,.55),rgba(14,10,7,.95) 78%)}
-.app[data-diving] .shade{opacity:0}
 /* real gold dust, laid over everything by light alone */
 .dust{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;pointer-events:none;mix-blend-mode:screen;opacity:.32}
 
@@ -48,9 +46,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .corners i:nth-child(2){top:6px;right:6px;transform:scaleX(-1)}
 .corners i:nth-child(3){bottom:6px;left:6px;transform:scaleY(-1)}
 .corners i:nth-child(4){bottom:6px;right:6px;transform:scale(-1)}
-.app[data-diving] .corners i,.app[data-diving] .top{opacity:0}
 
-.top{position:absolute;top:var(--s-4);inset-inline-end:var(--s-6);z-index:6;transition:opacity var(--d3) var(--ease)}
+.top{position:absolute;top:var(--s-4);inset-inline:var(--s-6);z-index:8;display:flex;align-items:center;transition:opacity var(--d3) var(--ease)}
+/* back: one step, quiet, in gold; the arrow points the way the page reads back */
+.back{height:var(--s-6);display:inline-flex;align-items:center;gap:6px;padding-inline:4px 10px;font-family:var(--f-display);font-size:var(--t-md);color:var(--gold-2);
+  text-shadow:0 2px 6px rgba(0,0,0,.9);transition:transform var(--d1) var(--ease),opacity var(--d2) var(--ease)}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+[dir=ltr] .back svg{transform:scaleX(-1)}
+.back:active{transform:scale(.94)}
 .ic{height:var(--s-6);min-width:var(--s-6);display:inline-flex;align-items:center;justify-content:center;gap:var(--s-1);
   font-family:var(--f-display);font-size:var(--t-sm);color:var(--gold-2);transition:transform var(--d1) var(--ease)}
 .ic img{width:var(--s-6);height:var(--s-6);filter:drop-shadow(0 3px 5px rgba(0,0,0,.8))}
@@ -99,7 +102,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .count i.on{background:var(--gold-2)}
 .count i.now{animation:pip var(--d3) var(--pop)}
 @keyframes pip{from{scale:1.8}}
+.quiz{padding-top:176px}
 .quiz .card{margin-top:auto}
+/* the Hat's words: short, italic, written in word by word */
+.say{min-height:var(--l-lg);text-align:center;font-style:italic;font-size:var(--t-lg);line-height:var(--l-lg);color:var(--gold-1);text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.say .w{display:inline-block;opacity:0;translate:0 8px;filter:blur(3px);animation:word var(--d3) var(--ease) forwards;animation-delay:calc(var(--k) * 70ms)}
+@keyframes word{to{opacity:1;translate:0 0;filter:none}}
+.quiz .count{margin-top:var(--s-1)}
 .q{font-family:var(--f-read);font-weight:700;font-size:var(--t-2xl);line-height:var(--l-2xl);text-align:center;margin-top:var(--s-1);text-wrap:balance;color:var(--ink-1);text-shadow:0 2px 14px rgba(0,0,0,.95)}
 .ans{list-style:none;display:grid;gap:10px;margin-top:var(--s-2)}
 /* each answer sits on a walnut plaque with a gold inlay; its pointed ends never stretch, the diamond marks where it starts */
@@ -117,7 +126,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .ans button.pick{color:var(--gold-1)}
 .ans button.pick::after{clip-path:circle(150% at 100% 50%)}
 .ans.chosen button:not(.pick){opacity:.28}
-.card.leave{opacity:0;translate:0 -24px;transition:opacity var(--d2) var(--ease),translate var(--d2) var(--ease)}
+/* leaving: the question lifts away, then the answers follow one by one */
+.card.leave .q,.card.leave .rule,.card.leave .ans button{opacity:0;translate:0 -18px;transition:opacity var(--d2) var(--ease),translate var(--d2) var(--ease);transition-delay:calc(var(--k,0) * 45ms)}
+
+/* ---------- the Hat ---------- */
+.hatbox{position:absolute;left:50%;top:34px;width:110px;height:152px;margin-left:-55px;z-index:7;pointer-events:none;opacity:0;
+  transition:transform 760ms var(--io),opacity var(--d1) var(--ease)}
+.hatbox.on{opacity:1}
+.hatbox.fly{transition:none}
+.hat{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,200,120,.18))}
+.hat{transform-origin:50% 92%;transition:transform 110ms var(--io)}
+/* each syllable: the leather gathers, then stretches */
+.hatbox.mouth .hat{transform:scale(1.035,.955)}
+/* when it speaks it leans in and settles (pop); while thinking it breathes */
+.hatbox.speak{animation:speak 600ms var(--pop)}
+@keyframes speak{30%{transform:translateY(-6px) rotate(-5deg) scale(1.05)}}
+.app[data-screen="think"] .hatbox.on{animation:breathe 2.4s var(--io) infinite}
+@keyframes breathe{50%{transform:translateY(-4px) scale(1.03)}}
+.app[data-screen="result"] .hatbox{opacity:0}
+/* the start button gives way to the Hat */
+#btnStart.become{transform:scale(.6);opacity:0;transition:transform var(--d3) var(--io),opacity var(--d2) var(--ease)}
 
 /* ---------- thinking ---------- */
 .think{align-items:center;justify-content:center;gap:var(--s-2)}
@@ -183,4 +211,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0ms!important}
   .dust{display:none}
+}
+
+.tools{margin-inline-start:auto;display:flex;align-items:center;gap:var(--s-2)}
+
+/* ---------- feedback ---------- */
+.feed{width:min(92vw,400px);margin:auto;padding:var(--s-6) var(--s-5) var(--s-5);border:0;color:var(--ink-1);
+  background:linear-gradient(rgba(20,12,6,.86),rgba(12,7,3,.94)),url(../img/v2/panel.webp) center/cover;
+  border-image:url(../img/v2/plaque.webp) 40 100 40 86 fill / 0 0 0 0;outline:1px solid rgba(226,192,122,.45);outline-offset:-8px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.feed::backdrop{background:rgba(5,3,1,.72)}
+.feed[open]{animation:feedIn var(--d3) var(--ease)}
+.feed[open]::backdrop{animation:fade var(--d2) var(--ease)}
+@keyframes feedIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes fade{from{opacity:0}}
+.feed h2{font-family:var(--f-display);font-weight:400;font-size:var(--t-2xl);line-height:1.1;text-align:center}
+.feed p{margin-top:var(--s-2);text-align:center;font-size:var(--t-md);line-height:var(--l-md);color:var(--ink-2)}
+.feed textarea{display:block;width:100%;margin-top:var(--s-4);padding:var(--s-3);resize:none;font:inherit;font-size:var(--t-md);line-height:var(--l-md);color:var(--ink-1);
+  background:rgba(0,0,0,.45);border:1px solid rgba(226,192,122,.35);border-radius:6px}
+.feed textarea:focus{outline:2px solid var(--gold-2);outline-offset:1px}
+.feed-acts{margin-top:var(--s-4);display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.feed-x{font-size:var(--t-md);color:var(--ink-2);padding:var(--s-2)}
+.plate.small{height:52px;min-width:150px;font-size:var(--t-lg)}
+
+/* on the result the crest owns the top: feedback moves down beside the share button */
+.app[data-screen="result"] .top .feed-btn{display:none}
+@media (max-height:740px){
+  .hatbox{top:22px;width:74px;height:102px;margin-left:-37px}
+  .quiz{padding-top:118px}
+  .say{font-size:var(--t-md);line-height:var(--l-md);min-height:var(--l-md)}
+}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.plate:disabled{opacity:.6}
+.feed .feed-err{min-height:0;margin-top:var(--s-2);color:#f0a58a}
+.feed .feed-err:empty{display:none}
+@media (max-height:740px){
+  .q{font-size:var(--t-xl);line-height:var(--l-xl)}
+  .ans{gap:6px;margin-top:var(--s-1)}
+  .ans button{min-height:40px;border-width:10px 28px 10px 24px;border-image-width:10px 28px 10px 24px;font-size:var(--t-md)}
+  .quiz .card .rule{margin-block:4px}
+}
+@media (max-height:740px){
+  .ic{height:36px;min-width:36px}.ic img{width:36px;height:36px}
+  .hatbox{top:20px;width:66px;height:92px;margin-left:-33px}
+  .quiz{padding-top:110px}
+  .ans button{min-height:38px}
+}
+.quiz{padding-top:166px}
+@media (max-height:740px){.quiz{padding-top:110px}}
+/* header: back and feedback at the start, language at the end, so the Hat's spot in the middle stays clear */
+.tools{display:contents}
+.top #btnLang{margin-inline-start:auto}
+/* during the questions the Hat owns the middle of the header: feedback waits for the start and the result */
+.app[data-screen="quiz"] .top .feed-btn,.app[data-screen="think"] .top .feed-btn{display:none}
+@media (max-height:740px){
+  .ans button{padding:2px 14px 2px 6px;line-height:20px}
 }

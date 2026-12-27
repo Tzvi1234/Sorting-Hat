@@ -12,6 +12,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sorting-hat/api/feedback",
+      "destination": "/api/feedback"
+    },
+    {
       "source": "/sorting-hat",
       "destination": "/sorting-hat/index.html"
     },

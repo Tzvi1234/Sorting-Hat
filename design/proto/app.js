@@ -131,7 +131,7 @@
   // once something has arrived it lets go of the animation, so later transitions (stepping back, leaving) run smoothly
   app.addEventListener('animationend', (e) => { if (e.animationName === 'in' && e.target.hasAttribute('data-in') && !e.target.classList.contains('lamp')) e.target.removeAttribute('data-in'); });
   function introIn() {
-    ['.intro .sub', '.intro h1', '.intro .rule', '.intro .lede', '#btnStart', '.intro .by', '.intro .credits'].forEach((s, i) => arrive($(s), i, 250));
+    ['.intro h1', '.intro .sub', '.intro .rule', '.intro .lede', '#btnStart', '.intro .by', '.intro .credits'].forEach((s, i) => arrive($(s), i, 250));
   }
 
   /* ---------- flow ---------- */

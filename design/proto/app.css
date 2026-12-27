@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .orn{height:var(--s-5);background:url(../img/parts/ornament.png) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8))}
 .intro .title{margin-top:auto;text-align:center}
-.intro h1{font-size:68px;line-height:72px;margin-top:var(--s-1)}
+.intro h1{font-size:clamp(48px,15vw,68px);line-height:1.1;margin-top:var(--s-1)}
 .sub{font-family:var(--f-display);font-size:var(--t-lg);line-height:var(--l-lg);letter-spacing:.14em;color:var(--gold-3);direction:ltr}
 .lede{font-size:var(--t-lg);line-height:var(--l-lg);color:var(--ink-1);font-style:italic;margin:var(--s-2) auto 0;max-width:24ch;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 
@@ -88,6 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plate.small span{font-size:var(--t-lg)}
 .by{display:flex;align-items:center;justify-content:center;gap:var(--s-1);margin-top:var(--s-3);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);text-decoration:none}
 .by img{height:16px;opacity:.8}
+.credits{display:block;text-align:center;margin-top:var(--s-1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
 
 /* quiz */
 .quiz{padding-top:96px}
@@ -203,3 +204,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sheet{transition:opacity 500ms var(--ease-out)}
 .result:not(.in) .sheet{opacity:0}
 .result.in .sheet{transition-delay:850ms}
+/* short phones: tighter type, smaller crest, and the result can scroll so the share button is always reachable */
+.result{overflow-y:auto;scrollbar-width:none}
+@media (max-height:720px){
+  .scr{padding-top:80px;padding-bottom:var(--s-4)}
+  .quiz{padding-top:80px}
+  .q{font-size:var(--t-xl);line-height:var(--l-xl)}
+  .ans{margin-top:var(--s-2)}
+  .ans button{min-height:var(--s-6);font-size:var(--t-md);line-height:var(--l-md)}
+  .result{padding-top:72px}
+  .crest{width:136px;height:164px}
+  .house{font-size:var(--t-4xl);line-height:var(--l-4xl);margin-top:var(--s-1)}
+  .tally{margin-top:var(--s-2)}
+  .tally li{min-height:var(--s-5)}
+  .acts{margin-top:var(--s-3)}
+  .orbit{transform:scale(.85)}
+}

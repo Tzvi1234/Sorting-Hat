@@ -8,11 +8,11 @@
 
   /* ---------- language: Hebrew in Israel, English elsewhere, switchable ---------- */
   const T = {
-    he: { title: 'מצנפת המיון', sub: 'THE SORTING HAT', lede: 'שבו על השרפרף. המצנפת כבר מקשיבה.', start: 'לחבוש את המצנפת', by: 'נבנה ב־',
+    he: { title: 'מצנפת המיון', sub: 'THE SORTING HAT', lede: 'שבו על השרפרף. המצנפת כבר מקשיבה.', start: 'לחבוש את המצנפת', by: 'נבנה ב־', credits: 'קרדיטים ופרטיות',
       langShort: 'EN', q: (n) => `שאלה ${n}`, thinking: '״קשה... מאוד קשה...״', share: 'לשתף את התוצאה',
       voices: ['״מעניין... מאוד מעניין...״', '״אני רואה הרבה אומץ... וגם ראש לא רע...״', '״הממ... איפה לשים אותך...״', '״אל תמהר. אני מקשיב.״', '״אה, זה מסבך את העניין...״'],
       near: (h) => `כמעט ${h}. המצנפת התלבטה.`, hatstall: (a, b) => `המצנפת התלבטה ארוכות בין ${a} ל${b}.` },
-    en: { title: 'The Sorting Hat', sub: 'מצנפת המיון', lede: 'Take a seat on the stool. The Hat is already listening.', start: 'Put on the Hat', by: 'Built by',
+    en: { title: 'The Sorting Hat', sub: 'מצנפת המיון', lede: 'Take a seat on the stool. The Hat is already listening.', start: 'Put on the Hat', by: 'Built by', credits: 'Credits and privacy',
       langShort: 'עב', q: (n) => `Question ${n}`, thinking: '“Difficult... very difficult...”', share: 'Share my house',
       voices: ['“Interesting... very interesting...”', '“Plenty of courage, I see... not a bad mind either...”', '“Hmm... where to put you...”', '“Take your time. I am listening.”', '“Ah, that complicates things...”'],
       near: (h) => `Almost ${h}. The Hat hesitated.`, hatstall: (a, b) => `The Hat hesitated long between ${a} and ${b}.` },

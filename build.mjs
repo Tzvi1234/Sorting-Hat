@@ -5,9 +5,9 @@ const BASE = '/sorting-hat', OUT = 'dist' + BASE, D = 'design';
 rmSync('dist', { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const fix = (s) => s.replaceAll('../img/', `${BASE}/img/`).replaceAll('../video/', `${BASE}/video/`).replaceAll('../audio/', `${BASE}/audio/`)
   .replaceAll('../directions/assets/', `${BASE}/assets/`).replaceAll('url(fonts/', `url(${BASE}/fonts/`).replaceAll('href="fonts/', `href="${BASE}/fonts/`)
-  .replaceAll('href="app.css"', `href="${BASE}/app.css"`).replaceAll('src="questions.js"', `src="${BASE}/questions.js"`).replaceAll('src="app.js"', `src="${BASE}/app.js"`)
+  .replaceAll('href="app.css"', `href="${BASE}/app.css"`).replaceAll('src="questions.js"', `src="${BASE}/questions.js"`).replaceAll('src="app.js"', `src="${BASE}/app.js"`).replaceAll('src="style.js"', `src="${BASE}/style.js"`)
   .replaceAll('href="credits.html"', `href="${BASE}/credits"`);
-for (const f of ['index.html', 'credits.html', 'app.css', 'app.js', 'questions.js']) writeFileSync(`${OUT}/${f}`, fix(readFileSync(`${D}/proto/${f}`, 'utf8')));
+for (const f of ['index.html', 'credits.html', 'app.css', 'app.js', 'questions.js', 'style.js']) writeFileSync(`${OUT}/${f}`, fix(readFileSync(`${D}/proto/${f}`, 'utf8')));
 cpSync(`${D}/proto/fonts`, `${OUT}/fonts`, { recursive: true });
 mkdirSync(`${OUT}/img/parts`, { recursive: true }); mkdirSync(`${OUT}/video`); mkdirSync(`${OUT}/audio`); mkdirSync(`${OUT}/assets`);
 for (const f of readdirSync(`${D}/img/parts`)) if (f.endsWith('.png')) cpSync(`${D}/img/parts/${f}`, `${OUT}/img/parts/${f}`);

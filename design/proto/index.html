@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+<script>document.documentElement.dataset.style = new URLSearchParams(location.search).get("style") === "glass" ? "glass" : "antique";</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -49,9 +50,11 @@
   <section class="scr quiz" id="sQuiz" hidden>
     <div class="count" id="count" aria-hidden="true"></div>
     <p class="qnum" id="qnum"></p>
-    <p class="voice" id="voice"></p>
-    <h2 class="q" id="qText"></h2>
-    <ul class="ans" id="ans"></ul>
+    <div class="card">
+      <p class="voice" id="voice"></p>
+      <h2 class="q" id="qText"></h2>
+      <ul class="ans" id="ans"></ul>
+    </div>
   </section>
 
   <!-- THINKING -->
@@ -68,8 +71,10 @@
     <img class="crest" id="crest" src="../img/crest-gryffindor-cut.png" alt="">
     <h2 class="house gild" id="house"></h2>
     <p class="vals" id="vals"></p>
-    <ol class="tally" id="tally"></ol>
-    <p class="near" id="near"></p>
+    <div class="sheet">
+      <ol class="tally" id="tally"></ol>
+      <p class="near" id="near"></p>
+    </div>
     <div class="acts">
       <button class="plate small" id="btnShare"><span data-t="share">לשתף את התוצאה</span></button>
       <button class="ic" id="btnAgain" aria-label="שוב"><img src="../img/parts/ic-restart.png" alt=""></button>

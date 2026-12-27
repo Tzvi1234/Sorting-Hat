@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/sorting-hat/(.*)",
+      "source": "/sorting-hat(.*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",

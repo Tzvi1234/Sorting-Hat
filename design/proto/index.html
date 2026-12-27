@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<script src="style.js"></script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,37 +16,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/SortingHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../video/v2/dive.mp4" as="video" type="video/mp4">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div class="app" id="app" data-screen="intro">
 
-  <!-- layer 0: living film -->
-  <div class="film">
-    <video id="vHall" src="../video/hall.mp4" muted playsinline loop autoplay preload="auto" poster="../img/hall.jpg"></video>
-    <video class="hat" id="vWake" src="../video/hat-wake.mp4" muted playsinline preload="auto"></video>
-    <video class="hat" id="vThink" src="../video/hat-think.mp4" muted playsinline loop preload="auto"></video>
-    <video class="hat" id="vShout" src="../video/hat-shout.mp4" muted playsinline preload="auto"></video>
+  <!-- the film: each screen has its own living room, the dive crosses between them -->
+  <div class="film" aria-hidden="true">
+    <video class="bg on" id="vIntro" src="../video/v2/intro-hat.mp4" muted playsinline loop autoplay preload="auto"></video>
+    <video class="bg" id="vHall" src="../video/v2/hall-bg.mp4" muted playsinline loop preload="auto"></video>
+    <video class="bg" id="vDive" src="../video/v2/dive.mp4" muted playsinline preload="auto"></video>
   </div>
-  <div class="shade"></div>
-  <div class="amb"></div>
-  <canvas id="fx"></canvas>
-  <div class="flash" id="flash"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <video class="dust" id="vDust" src="../video/v2/dust.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
 
-  <!-- the frame: gilded corners -->
   <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <header class="top">
     <button class="ic" id="btnLang" aria-label="English"><img src="../img/parts/ic-globe.png" alt=""><span data-t="langShort">EN</span></button>
-    <button class="ic" id="btnSound" aria-label="צליל" aria-pressed="false"><img src="../img/parts/ic-mute.png" alt="" id="imgSound"></button>
   </header>
 
   <!-- INTRO -->
   <section class="scr intro" id="sIntro">
     <div class="title">
-      <div class="orn"></div>
-      <h1 class="gild" data-t="title">מצנפת המיון</h1>
       <p class="sub" data-t="sub">THE SORTING HAT</p>
+      <h1 class="gild lamp" data-t="title">מצנפת המיון</h1>
+      <i class="rule" aria-hidden="true"></i>
       <p class="lede" data-t="lede">שבו על השרפרף. המצנפת כבר מקשיבה.</p>
     </div>
     <button class="plate" id="btnStart"><span data-t="start">לחבוש את המצנפת</span></button>
@@ -58,10 +53,10 @@
   <!-- QUESTION -->
   <section class="scr quiz" id="sQuiz" hidden>
     <div class="count" id="count" aria-hidden="true"></div>
-    <p class="qnum" id="qnum"></p>
-    <div class="card">
+    <div class="card" id="card">
       <p class="voice" id="voice"></p>
       <h2 class="q" id="qText"></h2>
+      <i class="rule" aria-hidden="true"></i>
       <ul class="ans" id="ans"></ul>
     </div>
   </section>
@@ -70,28 +65,31 @@
   <section class="scr think" id="sThink" hidden>
     <p class="voice" data-t="thinking">״קשה... מאוד קשה...״</p>
     <div class="orbit" id="orbit">
-      <img class="orb" src="../img/parts/orb.png" alt="">
-      <div class="ring"></div>
+      <video class="swirl" id="vSwirl" src="../video/v2/swirl.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
     </div>
   </section>
 
   <!-- RESULT -->
   <section class="scr result" id="sResult" hidden>
-    <div class="crestbox"><i class="rays" aria-hidden="true"></i><img class="crest" id="crest" src="../img/crest-gryffindor-cut.png" alt=""></div>
-    <h2 class="house gild" id="house"></h2>
+    <div class="crestbox">
+      <video class="burst" id="vReveal" src="../video/v2/reveal.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="burst hold" id="vHold" src="../video/v2/reveal-hold.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <img class="crest" id="crest" src="../img/v2/crest-gry.webp" alt="">
+    </div>
+    <h2 class="house gild lamp" id="house"></h2>
+    <i class="rule" aria-hidden="true"></i>
     <p class="vals" id="vals"></p>
-    <div class="sheet">
-      <ol class="tally" id="tally"></ol>
-      <p class="near" id="near"></p>
-    </div>
+    <ol class="tally" id="tally"></ol>
+    <p class="near" id="near"></p>
     <div class="acts">
-      <button class="plate small" id="btnShare"><span data-t="share">לשתף את התוצאה</span></button>
-      <button class="ic" id="btnAgain" aria-label="שוב"><img src="../img/parts/ic-restart.png" alt=""></button>
+      <button class="ic again" id="btnAgain" aria-label="שוב"><img src="../img/parts/ic-restart.png" alt=""></button>
+      <button class="plate" id="btnShare"><span data-t="share">לשתף את התוצאה</span></button>
     </div>
+    <img class="prop books" src="../img/v2/books.webp" alt="" aria-hidden="true">
+    <img class="prop scroll" src="../img/v2/scroll.webp" alt="" aria-hidden="true">
   </section>
 
   <div class="toast" id="toast" role="status"></div>
-  <img class="wand" id="wand" src="../img/parts/wand.png" alt="" aria-hidden="true">
 </div>
 <script src="questions.js"></script>
 <script src="app.js"></script>

@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plate{position:relative;height:72px;margin-top:var(--s-4);display:grid;place-items:center;
   background:url(../img/parts/plate.png) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));
   transition:transform 240ms var(--ease-out),filter 240ms}
-.plate span{font-family:var(--f-display);font-size:var(--t-xl);line-height:1;color:var(--gold-1);text-shadow:0 2px 0 rgba(20,10,2,.9),0 0 16px rgba(255,200,120,.25);padding-top:4px}
+.plate span{font-family:var(--f-display);font-size:var(--t-xl);line-height:1;color:var(--gold-1);text-shadow:0 2px 0 rgba(20,10,2,.9);padding-top:4px}
 .plate:hover{filter:drop-shadow(0 10px 18px rgba(0,0,0,.7)) brightness(1.12)}
 .plate:active{transform:scale(.97)}
 .plate.small{height:60px;flex:1;margin:0}
